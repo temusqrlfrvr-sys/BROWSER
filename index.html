@@ -79,11 +79,11 @@
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
-                        <i data-lucide="globe" class="w-6 h-6"></i>
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <h2 id="profile-modal-title" class="text-lg font-bold">Global WiFi Identity</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Set how others see you across the globe</p>
+                        <h2 id="profile-modal-title" class="text-lg font-bold">Your WiFi Identity</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Shown only to people inside your private rooms</p>
                     </div>
                 </div>
                 <button id="close-profile-modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition hidden">
@@ -123,15 +123,98 @@
 
                 <div class="pt-2">
                     <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
-                        <i data-lucide="wifi" class="w-4 h-4"></i>
-                        <span>Connect Globally</span>
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Save Identity</span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Invite / Share Modal -->
+    <!-- Create Private Room Modal -->
+    <div id="create-room-modal" class="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold">Create Private Room</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Unlisted & invite-only via unique room link</p>
+                    </div>
+                </div>
+                <button id="close-create-room-modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="create-room-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Room Name</label>
+                    <input type="text" id="input-room-name" required maxlength="36" placeholder="e.g., Family Trip, Tokyo Squad, Secret Base"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Room Icon</label>
+                    <div id="room-icon-picker" class="flex items-center gap-2 flex-wrap">
+                        <!-- Icons injected via JS -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Room Accent Color</label>
+                    <div id="room-color-picker" class="flex items-center gap-2.5 flex-wrap">
+                        <!-- Colors injected via JS -->
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Create Room & Generate Invite Link</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Join Room via Invite Link Modal -->
+    <div id="join-room-modal" class="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                        <i data-lucide="link" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold">Join via Invite Link</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Paste a private room invite link or room code</p>
+                    </div>
+                </div>
+                <button id="close-join-room-modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="join-room-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Room Invite Link or Code</label>
+                    <input type="text" id="input-join-link" required placeholder="Paste link (?room=rm_...) or room code"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono">
+                </div>
+                <div class="pt-1">
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Enter Private Room</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Room-Specific Invite / Share Modal -->
     <div id="invite-modal" class="fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
@@ -140,8 +223,8 @@
                         <i data-lucide="share-2" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold">Invite Friends on WiFi</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Zero cellular fees—chat anywhere with WiFi</p>
+                        <h3 id="invite-modal-room-title" class="text-lg font-bold">Invite to Private Room</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Only people with this exact link can enter this room</p>
                     </div>
                 </div>
                 <button id="close-invite-modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -151,25 +234,22 @@
 
             <div class="space-y-4">
                 <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-                    <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Your Direct WiFi Invite Link</div>
+                    <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Room-Specific Invite Link</div>
                     <div class="flex items-center gap-2">
                         <input type="text" id="invite-link-input" readonly class="w-full bg-transparent text-xs font-mono text-slate-700 dark:text-slate-200 focus:outline-none">
                         <button id="copy-link-btn" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shrink-0 transition flex items-center gap-1.5">
                             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Copy</span>
+                            <span>Copy Link</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-                    <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Your Global Handle & ID</div>
+                    <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Room Invite Code</div>
                     <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <div id="invite-handle-display" class="text-sm font-bold text-brand-500">@user</div>
-                            <div id="invite-uid-display" class="text-[11px] font-mono text-slate-400 break-all">UID: loading...</div>
-                        </div>
-                        <button id="copy-handle-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold shrink-0 transition">
-                            Copy Handle
+                        <div id="invite-code-display" class="text-xs font-mono font-bold text-brand-500 break-all">rm_...</div>
+                        <button id="copy-code-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold shrink-0 transition">
+                            Copy Code
                         </button>
                     </div>
                 </div>
@@ -196,7 +276,7 @@
                         <h1 class="font-bold text-base tracking-tight leading-none">AeroChat</h1>
                         <div class="flex items-center gap-1.5 mt-1">
                             <span id="wifi-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span id="wifi-status-text" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">WiFi Global Relay</span>
+                            <span id="wifi-status-text" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Private WiFi Relay</span>
                         </div>
                     </div>
                 </div>
@@ -205,37 +285,49 @@
                 </button>
             </div>
 
-            <!-- Search Users / Handles -->
-            <div class="p-3">
+            <!-- Room Actions (+ Create Room & Join via Link) -->
+            <div class="p-3 space-y-2 border-b border-slate-200/70 dark:border-slate-800/70">
+                <button id="sidebar-create-room-btn" class="w-full py-2.5 px-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shadow-md shadow-brand-500/20 transition flex items-center justify-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Create Private Room</span>
+                </button>
+                <button id="sidebar-join-room-btn" class="w-full py-2 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center justify-center gap-2">
+                    <i data-lucide="link" class="w-3.5 h-3.5 text-brand-500"></i>
+                    <span>Join via Invite Link</span>
+                </button>
+            </div>
+
+            <!-- Filter Joined Private Rooms -->
+            <div class="px-3 pt-3 pb-1">
                 <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="user-search-input" placeholder="Search @handle or global users..."
-                        class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-brand-500/50 focus:bg-white dark:focus:bg-slate-800 text-xs focus:outline-none transition">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="room-search-input" placeholder="Filter my rooms..."
+                        class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-brand-500/50 focus:bg-white dark:focus:bg-slate-800 text-xs focus:outline-none transition">
                 </div>
             </div>
 
-            <!-- Scrollable Channels & Direct Messages List -->
-            <div class="flex-1 overflow-y-auto px-3 space-y-6 pb-4">
+            <!-- Scrollable Private Joined Rooms & Current Room Members -->
+            <div class="flex-1 overflow-y-auto px-3 space-y-5 py-3">
                 
-                <!-- Global Public Channels -->
+                <!-- My Private Rooms -->
                 <div>
                     <div class="px-2 mb-1.5 flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Global Channels</span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-brand-500/10 text-brand-500 font-semibold">LIVE</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">My Private Rooms</span>
+                        <span id="joined-rooms-count" class="text-[10px] px-1.5 py-0.5 rounded-md bg-brand-500/10 text-brand-500 font-semibold">0</span>
                     </div>
-                    <div id="channels-list" class="space-y-1">
-                        <!-- Channels rendered via JS -->
+                    <div id="rooms-list" class="space-y-1">
+                        <!-- Private rooms rendered via JS -->
                     </div>
                 </div>
 
-                <!-- Direct Messages & Online Global Users -->
-                <div>
+                <!-- Members in Active Private Room -->
+                <div id="room-members-section" class="hidden">
                     <div class="px-2 mb-1.5 flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Global Directory & DMs</span>
-                        <span id="online-count-badge" class="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 font-semibold">1 online</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Room Members</span>
+                        <span id="room-members-count" class="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 font-semibold">1</span>
                     </div>
-                    <div id="users-list" class="space-y-1">
-                        <!-- Users rendered via JS -->
+                    <div id="room-members-list" class="space-y-1">
+                        <!-- Active room members rendered via JS -->
                     </div>
                 </div>
 
@@ -274,28 +366,33 @@
                     </button>
                     
                     <div id="active-room-icon" class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0 font-bold">
-                        <i data-lucide="hash" class="w-5 h-5"></i>
+                        <i data-lucide="lock" class="w-5 h-5"></i>
                     </div>
 
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                            <h2 id="active-room-title" class="font-bold text-base truncate">Global Lobby</h2>
-                            <span id="active-room-badge" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                                <i data-lucide="wifi" class="w-3 h-3"></i> Public Room
+                            <h2 id="active-room-title" class="font-bold text-base truncate">No Room Selected</h2>
+                            <span id="active-room-badge" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400">
+                                <i data-lucide="lock" class="w-3 h-3"></i> Invite-Only
                             </span>
                         </div>
                         <p id="active-room-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
-                            Worldwide open chat for everyone connected on WiFi
+                            Create a private room or open an invite link to begin
                         </p>
                     </div>
                 </div>
 
                 <!-- Header Action Controls -->
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <!-- Invite Button -->
-                    <button id="open-invite-btn" class="px-3 py-2 rounded-xl bg-brand-500/10 hover:bg-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-semibold flex items-center gap-1.5 transition" title="Share Invite Link">
-                        <i data-lucide="user-plus" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Invite</span>
+                    <!-- Copy Room Invite Link Button -->
+                    <button id="open-invite-btn" class="hidden px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold items-center gap-1.5 shadow-sm shadow-brand-500/20 transition" title="Copy Room Invite Link">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Invite Link</span>
+                    </button>
+
+                    <!-- Leave / Remove Room Button -->
+                    <button id="leave-room-btn" class="hidden p-2.5 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="Leave Private Room">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
                     </button>
 
                     <!-- Sound Notification Toggle -->
@@ -323,7 +420,7 @@
                 <!-- Loading State -->
                 <div id="messages-loading" class="h-full flex flex-col items-center justify-center text-slate-400 gap-3">
                     <div class="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
-                    <p class="text-xs font-medium">Connecting to Global WiFi Relay...</p>
+                    <p class="text-xs font-medium">Initializing Private WiFi Relay...</p>
                 </div>
             </div>
 
@@ -338,7 +435,7 @@
             </div>
 
             <!-- Message Composer Input -->
-            <footer class="p-3 sm:p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
+            <footer id="composer-footer" class="hidden p-3 sm:p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shrink-0">
                 <form id="message-form" class="max-w-5xl mx-auto flex items-end gap-2">
                     <!-- Quick Emoji Picker Trigger -->
                     <div class="relative">
@@ -348,7 +445,7 @@
                         <!-- Quick Emoji Popover -->
                         <div id="quick-emoji-popover" class="hidden absolute bottom-14 left-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-2 shadow-xl flex gap-1.5 z-20">
                             <button type="button" class="emoji-insert-btn p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-lg transition">👋</button>
-                            <button type="button" class="emoji-insert-btn p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-lg transition">🌍</button>
+                            <button type="button" class="emoji-insert-btn p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-lg transition">🔒</button>
                             <button type="button" class="emoji-insert-btn p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-lg transition">🔥</button>
                             <button type="button" class="emoji-insert-btn p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-lg transition">😂</button>
                             <button type="button" class="emoji-insert-btn p-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-lg transition">❤️</button>
@@ -358,7 +455,7 @@
                     </div>
 
                     <div class="flex-1 relative">
-                        <textarea id="message-input" rows="1" placeholder="Send a global WiFi message..."
+                        <textarea id="message-input" rows="1" placeholder="Send a private WiFi message..."
                             class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-brand-500/50 focus:bg-white dark:focus:bg-slate-800 text-sm focus:outline-none resize-none max-h-32 leading-relaxed transition"></textarea>
                     </div>
 
@@ -380,7 +477,7 @@
         // ---------------------------------------------------------------------
         // 1. Firebase Initialization & Environment Configuration
         // ---------------------------------------------------------------------
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'aerochat-global-wifi';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'aerochat-private-wifi';
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
 
         if (!firebaseConfig) {
@@ -392,35 +489,37 @@
         const db = getFirestore(app);
 
         // ---------------------------------------------------------------------
-        // 2. Constants & Application State
+        // 2. Constants & Application State (Zero Public Rooms)
         // ---------------------------------------------------------------------
-        const PUBLIC_CHANNELS = [
-            { id: 'global-lobby', name: 'Global Lobby', icon: 'globe', desc: 'Worldwide open chat for everyone connected on WiFi' },
-            { id: 'travel-nomads', name: 'Travel & Nomads', icon: 'plane', desc: 'Airports, cafes, hostels, and digital nomad check-ins' },
-            { id: 'tech-ai', name: 'Tech & AI', icon: 'cpu', desc: 'Discuss coding, gadgets, future tech, and AI breakthroughs' },
-            { id: 'random-lounge', name: 'Random Lounge', icon: 'sparkles', desc: 'Off-topic banter, music, memes, and late-night thoughts' }
-        ];
-
         const AVATAR_COLORS = [
             'bg-indigo-600', 'bg-emerald-600', 'bg-rose-600', 'bg-amber-600',
             'bg-cyan-600', 'bg-purple-600', 'bg-pink-600', 'bg-teal-600'
         ];
 
-        const REACTION_EMOJIS = ['👍', '❤️', '😂', '🔥', '🌍'];
+        const ROOM_ICONS = [
+            'lock', 'shield', 'plane', 'home', 'sparkles', 'heart', 'zap', 'compass'
+        ];
+
+        const REACTION_EMOJIS = ['👍', '❤️', '😂', '🔥', '🙌'];
 
         const state = {
             user: null,
             profile: null,
-            activeRoom: { type: 'channel', id: 'global-lobby', targetUser: null },
-            usersMap: new Map(),
+            activeRoomId: null, // null when no room is selected
+            joinedRoomIds: [],  // User's personal list of joined/created private room IDs
+            roomsMap: new Map(), // roomId -> room metadata from Firestore
+            usersMap: new Map(), // uid -> user profile
             allMessages: [],
             typingDocs: [],
             soundEnabled: true,
             searchQuery: '',
             selectedColor: AVATAR_COLORS[0],
+            selectedRoomIcon: ROOM_ICONS[0],
+            selectedRoomColor: AVATAR_COLORS[0],
             isFirstLoad: true,
             lastTypingSent: 0,
-            heartbeatInterval: null
+            heartbeatInterval: null,
+            pendingInviteCode: null
         };
 
         // ---------------------------------------------------------------------
@@ -431,10 +530,14 @@
             sidebarBackdrop: document.getElementById('sidebar-backdrop'),
             openSidebarBtn: document.getElementById('open-sidebar-btn'),
             closeSidebarBtn: document.getElementById('close-sidebar-btn'),
-            channelsList: document.getElementById('channels-list'),
-            usersList: document.getElementById('users-list'),
-            onlineCountBadge: document.getElementById('online-count-badge'),
-            userSearchInput: document.getElementById('user-search-input'),
+            sidebarCreateRoomBtn: document.getElementById('sidebar-create-room-btn'),
+            sidebarJoinRoomBtn: document.getElementById('sidebar-join-room-btn'),
+            roomsList: document.getElementById('rooms-list'),
+            joinedRoomsCount: document.getElementById('joined-rooms-count'),
+            roomMembersSection: document.getElementById('room-members-section'),
+            roomMembersCount: document.getElementById('room-members-count'),
+            roomMembersList: document.getElementById('room-members-list'),
+            roomSearchInput: document.getElementById('room-search-input'),
             
             // Profile Elements
             profileModal: document.getElementById('profile-modal'),
@@ -450,15 +553,30 @@
             myDisplayName: document.getElementById('my-display-name'),
             myHandle: document.getElementById('my-handle'),
 
+            // Create Room Modal Elements
+            createRoomModal: document.getElementById('create-room-modal'),
+            closeCreateRoomModal: document.getElementById('close-create-room-modal'),
+            createRoomForm: document.getElementById('create-room-form'),
+            inputRoomName: document.getElementById('input-room-name'),
+            roomIconPicker: document.getElementById('room-icon-picker'),
+            roomColorPicker: document.getElementById('room-color-picker'),
+
+            // Join Room Modal Elements
+            joinRoomModal: document.getElementById('join-room-modal'),
+            closeJoinRoomModal: document.getElementById('close-join-room-modal'),
+            joinRoomForm: document.getElementById('join-room-form'),
+            inputJoinLink: document.getElementById('input-join-link'),
+
             // Invite Elements
             inviteModal: document.getElementById('invite-modal'),
+            inviteModalRoomTitle: document.getElementById('invite-modal-room-title'),
             openInviteBtn: document.getElementById('open-invite-btn'),
+            leaveRoomBtn: document.getElementById('leave-room-btn'),
             closeInviteModal: document.getElementById('close-invite-modal'),
             inviteLinkInput: document.getElementById('invite-link-input'),
             copyLinkBtn: document.getElementById('copy-link-btn'),
-            inviteHandleDisplay: document.getElementById('invite-handle-display'),
-            inviteUidDisplay: document.getElementById('invite-uid-display'),
-            copyHandleBtn: document.getElementById('copy-handle-btn'),
+            inviteCodeDisplay: document.getElementById('invite-code-display'),
+            copyCodeBtn: document.getElementById('copy-code-btn'),
 
             // Chat Header & Feed
             activeRoomIcon: document.getElementById('active-room-icon'),
@@ -466,11 +584,11 @@
             activeRoomBadge: document.getElementById('active-room-badge'),
             activeRoomSubtitle: document.getElementById('active-room-subtitle'),
             messagesContainer: document.getElementById('messages-container'),
-            messagesLoading: document.getElementById('messages-loading'),
             typingIndicatorBar: document.getElementById('typing-indicator-bar'),
             typingText: document.getElementById('typing-text'),
 
             // Composer
+            composerFooter: document.getElementById('composer-footer'),
             messageForm: document.getElementById('message-form'),
             messageInput: document.getElementById('message-input'),
             sendBtn: document.getElementById('send-btn'),
@@ -518,7 +636,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 5. Utility Functions
+        // 5. Utility Functions & Room Token Generator
         // ---------------------------------------------------------------------
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
@@ -555,20 +673,46 @@
             return name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
         }
 
-        function getDmRoomId(uid1, uid2) {
-            return 'dm_' + [uid1, uid2].sort().join('_');
+        function generatePrivateRoomId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            const array = new Uint8Array(18);
+            crypto.getRandomValues(array);
+            let token = 'rm_';
+            for (let i = 0; i < array.length; i++) {
+                token += chars[array[i] % chars.length];
+            }
+            return token;
         }
 
-        function getCurrentRoomKey() {
-            if (state.activeRoom.type === 'channel') {
-                return `channel_${state.activeRoom.id}`;
+        function buildRoomInviteUrl(roomId, roomName = '') {
+            const url = new URL(window.location.href.split('?')[0]);
+            url.searchParams.set('room', roomId);
+            if (roomName) {
+                url.searchParams.set('name', roomName);
             }
-            return getDmRoomId(state.user.uid, state.activeRoom.id);
+            return url.toString();
+        }
+
+        function extractRoomIdFromInput(rawInput) {
+            const trimmed = rawInput.trim();
+            if (!trimmed) return null;
+            try {
+                if (trimmed.includes('://') || trimmed.includes('?')) {
+                    const parsedUrl = new URL(trimmed.startsWith('http') ? trimmed : `https://example.com/${trimmed.replace(/^\//, '')}`);
+                    const roomParam = parsedUrl.searchParams.get('room');
+                    if (roomParam) return roomParam.trim();
+                }
+            } catch (e) {
+                // Fall back to direct token parsing
+            }
+            if (trimmed.startsWith('rm_') && trimmed.length >= 8) {
+                return trimmed;
+            }
+            return null;
         }
 
         function isUserOnline(userProfile) {
             if (!userProfile || !userProfile.lastSeen) return false;
-            // Considered online if active within the last 90 seconds
             return (Date.now() - userProfile.lastSeen) < 90000;
         }
 
@@ -593,6 +737,8 @@
         // ---------------------------------------------------------------------
         const getUsersCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'users');
         const getUserDoc = (uid) => doc(db, 'artifacts', appId, 'public', 'data', 'users', uid);
+        const getRoomsCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'private_rooms');
+        const getRoomDoc = (roomId) => doc(db, 'artifacts', appId, 'public', 'data', 'private_rooms', roomId);
         const getMessagesCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'messages');
         const getMessageDoc = (msgId) => doc(db, 'artifacts', appId, 'public', 'data', 'messages', msgId);
         const getTypingCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'typing');
@@ -602,6 +748,14 @@
         // 7. Authentication & Profile Setup (RULE 3: Auth Before Queries)
         // ---------------------------------------------------------------------
         async function initAuthAndApp() {
+            // Capture any ?room= invite link parameter immediately on load
+            const params = new URLSearchParams(window.location.search);
+            const inviteRoomId = params.get('room');
+            const inviteRoomName = params.get('name');
+            if (inviteRoomId) {
+                state.pendingInviteCode = { id: inviteRoomId.trim(), name: inviteRoomName || 'Private Room' };
+            }
+
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
@@ -618,31 +772,32 @@
             if (!user) return;
             state.user = user;
 
-            // Render color picker options
             renderColorPicker();
+            renderRoomPickers();
 
-            // Check if user already has a profile
             try {
                 const snap = await getDoc(getUserDoc(user.uid));
                 if (snap.exists()) {
                     state.profile = snap.data();
                     state.selectedColor = state.profile.color || AVATAR_COLORS[0];
+                    state.joinedRoomIds = Array.isArray(state.profile.joinedRooms) ? state.profile.joinedRooms : [];
                     updateMyProfileUI();
                     await updatePresence();
                 } else {
-                    // Create default profile immediately so user can see rooms, then prompt customization
                     const randomNum = Math.floor(1000 + Math.random() * 9000);
                     const defaultProfile = {
                         uid: user.uid,
                         displayName: `Traveler ${randomNum}`,
                         handle: `wifi_user_${randomNum}`,
-                        bio: 'Connected via Global WiFi',
+                        bio: 'Connected via WiFi',
                         color: AVATAR_COLORS[randomNum % AVATAR_COLORS.length],
+                        joinedRooms: [],
                         lastSeen: Date.now()
                     };
                     await setDoc(getUserDoc(user.uid), defaultProfile);
                     state.profile = defaultProfile;
                     state.selectedColor = defaultProfile.color;
+                    state.joinedRoomIds = [];
                     updateMyProfileUI();
                     openProfileModal(true);
                 }
@@ -650,15 +805,21 @@
                 console.error("Error loading user profile:", err);
             }
 
-            // Start presence heartbeat every 30s
             if (state.heartbeatInterval) clearInterval(state.heartbeatInterval);
             state.heartbeatInterval = setInterval(updatePresence, 30000);
 
-            // Start real-time listeners
             startFirestoreListeners();
 
-            // Handle URL invite parameter if present (?dm=uid or ?handle=xyz)
-            handleUrlInviteParams();
+            // Process invite link if opened via ?room=rm_...
+            if (state.pendingInviteCode) {
+                const { id, name } = state.pendingInviteCode;
+                state.pendingInviteCode = null;
+                await joinPrivateRoomById(id, name, true);
+            } else if (state.joinedRoomIds.length > 0 && !state.activeRoomId) {
+                selectRoom(state.joinedRoomIds[0]);
+            } else {
+                renderWorkspace();
+            }
         });
 
         async function updatePresence() {
@@ -672,28 +833,13 @@
             }
         }
 
-        function handleUrlInviteParams() {
-            const params = new URLSearchParams(window.location.search);
-            const inviteUid = params.get('dm');
-            if (inviteUid && inviteUid !== state.user?.uid) {
-                // Wait briefly for usersMap to populate, then switch to DM
-                setTimeout(() => {
-                    const target = state.usersMap.get(inviteUid);
-                    if (target) {
-                        selectRoom('dm', target.uid, target);
-                        showToast(`Connected to DM with ${target.displayName}`, 'success');
-                    }
-                }, 1200);
-            }
-        }
-
         // ---------------------------------------------------------------------
         // 8. Real-Time Firestore Listeners (RULE 2: Simple Collection Queries)
         // ---------------------------------------------------------------------
         function startFirestoreListeners() {
             if (!state.user) return;
 
-            // 1. Listen to Global Users Directory
+            // 1. Listen to User Profiles (only displayed for members of joined private rooms)
             onSnapshot(getUsersCol(), (snapshot) => {
                 state.usersMap.clear();
                 snapshot.forEach(docSnap => {
@@ -701,6 +847,9 @@
                     state.usersMap.set(docSnap.id, data);
                     if (docSnap.id === state.user.uid) {
                         state.profile = data;
+                        if (Array.isArray(data.joinedRooms)) {
+                            state.joinedRoomIds = data.joinedRooms;
+                        }
                         updateMyProfileUI();
                     }
                 });
@@ -710,34 +859,44 @@
                 console.error("Users listener error:", error);
             });
 
-            // 2. Listen to Global Messages
+            // 2. Listen to Private Rooms Metadata (strictly filtered in memory to state.joinedRoomIds)
+            onSnapshot(getRoomsCol(), (snapshot) => {
+                state.roomsMap.clear();
+                snapshot.forEach(docSnap => {
+                    state.roomsMap.set(docSnap.id, { id: docSnap.id, ...docSnap.data() });
+                });
+                renderSidebarLists();
+                updateActiveHeader();
+            }, (error) => {
+                console.error("Rooms listener error:", error);
+            });
+
+            // 3. Listen to Messages (strictly filtered to active private room)
             onSnapshot(getMessagesCol(), (snapshot) => {
                 const msgs = [];
                 snapshot.forEach(docSnap => {
                     msgs.push({ id: docSnap.id, ...docSnap.data() });
                 });
 
-                // Sort chronologically in JavaScript memory
                 msgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
-                // Check for incoming new messages to play sound
-                if (!state.isFirstLoad && msgs.length > state.allMessages.length) {
+                if (!state.isFirstLoad && msgs.length > state.allMessages.length && state.activeRoomId) {
                     const newest = msgs[msgs.length - 1];
-                    const currentKey = getCurrentRoomKey();
-                    if (newest.senderId !== state.user.uid && newest.roomKey === currentKey) {
+                    if (newest.senderId !== state.user.uid && newest.roomId === state.activeRoomId && !newest.isSystem) {
                         playNotificationSound('receive');
                     }
                 }
 
                 state.allMessages = msgs;
                 state.isFirstLoad = false;
+                renderSidebarLists();
                 renderMessages();
                 markCurrentRoomMessagesAsRead();
             }, (error) => {
                 console.error("Messages listener error:", error);
             });
 
-            // 3. Listen to Typing Indicators
+            // 4. Listen to Typing Indicators
             onSnapshot(getTypingCol(), (snapshot) => {
                 const typingList = [];
                 snapshot.forEach(docSnap => {
@@ -751,7 +910,125 @@
         }
 
         // ---------------------------------------------------------------------
-        // 9. UI Rendering Functions
+        // 9. Private Room Creation, Invite Link Joining & Leaving
+        // ---------------------------------------------------------------------
+        async function createPrivateRoom(name, icon, color) {
+            if (!state.user || !state.profile) return;
+            const roomId = generatePrivateRoomId();
+            const roomData = {
+                id: roomId,
+                name: name.trim(),
+                icon: icon || 'lock',
+                color: color || 'bg-indigo-600',
+                createdBy: state.user.uid,
+                createdAt: Date.now(),
+                members: [state.user.uid]
+            };
+
+            try {
+                await setDoc(getRoomDoc(roomId), roomData);
+                state.roomsMap.set(roomId, roomData);
+
+                const updatedJoined = Array.from(new Set([roomId, ...state.joinedRoomIds]));
+                state.joinedRoomIds = updatedJoined;
+                await updateDoc(getUserDoc(state.user.uid), { joinedRooms: updatedJoined });
+
+                // Post initial system welcome message inside the private room
+                await addDoc(getMessagesCol(), {
+                    roomId,
+                    isSystem: true,
+                    text: `${state.profile.displayName} created this private room. Share the invite link to add others.`,
+                    createdAt: Date.now()
+                });
+
+                selectRoom(roomId);
+                openInviteModalForRoom(roomId);
+                showToast(`Private room "${roomData.name}" created!`, 'success');
+            } catch (err) {
+                console.error("Error creating private room:", err);
+                showToast("Failed to create room. Check WiFi.", "error");
+            }
+        }
+
+        async function joinPrivateRoomById(roomId, fallbackName = 'Private Room', viaUrl = false) {
+            if (!state.user || !state.profile || !roomId) return;
+
+            try {
+                const roomSnap = await getDoc(getRoomDoc(roomId));
+                if (!roomSnap.exists()) {
+                    showToast("Invalid or expired room invite link.", "error");
+                    // Clean invalid URL param
+                    window.history.replaceState({}, '', window.location.pathname);
+                    renderWorkspace();
+                    return;
+                }
+
+                const roomData = { id: roomSnap.id, ...roomSnap.data() };
+                state.roomsMap.set(roomId, roomData);
+
+                const alreadyMember = Array.isArray(roomData.members) && roomData.members.includes(state.user.uid);
+                const updatedMembers = Array.from(new Set([...(roomData.members || []), state.user.uid]));
+
+                if (!alreadyMember) {
+                    await updateDoc(getRoomDoc(roomId), { members: updatedMembers });
+                    // Post system join notification inside the room
+                    await addDoc(getMessagesCol(), {
+                        roomId,
+                        isSystem: true,
+                        text: `${state.profile.displayName} (@${state.profile.handle}) joined via invite link`,
+                        createdAt: Date.now()
+                    });
+                }
+
+                const updatedJoined = Array.from(new Set([roomId, ...state.joinedRoomIds]));
+                state.joinedRoomIds = updatedJoined;
+                await updateDoc(getUserDoc(state.user.uid), { joinedRooms: updatedJoined });
+
+                // Clean URL query string after joining so refreshing doesn't re-trigger toast
+                if (viaUrl) {
+                    window.history.replaceState({}, '', window.location.pathname);
+                }
+
+                selectRoom(roomId);
+                showToast(`Joined "${roomData.name || fallbackName}" via invite link!`, 'success');
+            } catch (err) {
+                console.error("Error joining room:", err);
+                showToast("Could not join room. Check your invite link.", "error");
+            }
+        }
+
+        async function leaveCurrentRoom() {
+            if (!state.user || !state.activeRoomId) return;
+            const roomId = state.activeRoomId;
+            const room = state.roomsMap.get(roomId);
+
+            try {
+                const updatedJoined = state.joinedRoomIds.filter(id => id !== roomId);
+                state.joinedRoomIds = updatedJoined;
+                await updateDoc(getUserDoc(state.user.uid), { joinedRooms: updatedJoined });
+
+                if (room && Array.isArray(room.members)) {
+                    const updatedMembers = room.members.filter(uid => uid !== state.user.uid);
+                    await updateDoc(getRoomDoc(roomId), { members: updatedMembers });
+                    await addDoc(getMessagesCol(), {
+                        roomId,
+                        isSystem: true,
+                        text: `${state.profile.displayName} left the room`,
+                        createdAt: Date.now()
+                    });
+                }
+
+                state.activeRoomId = updatedJoined.length > 0 ? updatedJoined[0] : null;
+                renderWorkspace();
+                showToast("Left private room");
+            } catch (err) {
+                console.error("Error leaving room:", err);
+                showToast("Could not leave room", "error");
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 10. UI Rendering Functions
         // ---------------------------------------------------------------------
         function renderColorPicker() {
             els.colorPicker.innerHTML = AVATAR_COLORS.map(color => `
@@ -768,6 +1045,39 @@
             });
         }
 
+        function renderRoomPickers() {
+            els.roomIconPicker.innerHTML = ROOM_ICONS.map(icon => `
+                <button type="button" data-icon="${icon}"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center border transition ${state.selectedRoomIcon === icon
+                        ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                    <i data-lucide="${icon}" class="w-4 h-4"></i>
+                </button>
+            `).join('');
+
+            els.roomIconPicker.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.selectedRoomIcon = btn.dataset.icon;
+                    renderRoomPickers();
+                });
+            });
+
+            els.roomColorPicker.innerHTML = AVATAR_COLORS.map(color => `
+                <button type="button" data-color="${color}"
+                    class="w-7 h-7 rounded-full ${color} transition-transform ${state.selectedRoomColor === color ? 'ring-2 ring-offset-2 ring-brand-500 dark:ring-offset-slate-900 scale-110' : 'opacity-80 hover:opacity-100'}">
+                </button>
+            `).join('');
+
+            els.roomColorPicker.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.selectedRoomColor = btn.dataset.color;
+                    renderRoomPickers();
+                });
+            });
+
+            lucide.createIcons();
+        }
+
         function updateMyProfileUI() {
             if (!state.profile) return;
             els.myDisplayName.textContent = state.profile.displayName;
@@ -777,177 +1087,220 @@
         }
 
         function renderSidebarLists() {
-            // Render Public Channels
-            els.channelsList.innerHTML = PUBLIC_CHANNELS.map(ch => {
-                const isActive = state.activeRoom.type === 'channel' && state.activeRoom.id === ch.id;
-                return `
-                    <button data-channel-id="${ch.id}"
-                        class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition ${isActive
-                            ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20 font-semibold'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
-                        <div class="w-7 h-7 rounded-lg ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400'} flex items-center justify-center shrink-0">
-                            <i data-lucide="${ch.icon}" class="w-4 h-4"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="text-sm truncate">${escapeHTML(ch.name)}</div>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-
-            els.channelsList.querySelectorAll('button').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    selectRoom('channel', btn.dataset.channelId);
-                    closeMobileSidebar();
-                });
-            });
-
-            // Filter and sort Global Users
             const query = state.searchQuery.toLowerCase().trim();
-            const otherUsers = Array.from(state.usersMap.values())
-                .filter(u => u.uid !== state.user?.uid)
-                .filter(u => {
-                    if (!query) return true;
-                    return (u.displayName || '').toLowerCase().includes(query) ||
-                           (u.handle || '').toLowerCase().includes(query) ||
-                           (u.bio || '').toLowerCase().includes(query);
-                })
-                .sort((a, b) => {
-                    const aOnline = isUserOnline(a) ? 1 : 0;
-                    const bOnline = isUserOnline(b) ? 1 : 0;
-                    if (bOnline !== aOnline) return bOnline - aOnline;
-                    return (b.lastSeen || 0) - (a.lastSeen || 0);
-                });
+            const myRooms = state.joinedRoomIds
+                .map(id => state.roomsMap.get(id))
+                .filter(Boolean)
+                .filter(r => !query || (r.name || '').toLowerCase().includes(query));
 
-            const totalOnline = Array.from(state.usersMap.values()).filter(isUserOnline).length;
-            els.onlineCountBadge.textContent = `${Math.max(1, totalOnline)} online`;
+            els.joinedRoomsCount.textContent = state.joinedRoomIds.length;
 
-            if (otherUsers.length === 0) {
-                els.usersList.innerHTML = `
-                    <div class="px-3 py-4 text-center rounded-xl bg-slate-100/70 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-800">
-                        <p class="text-xs text-slate-500 dark:text-slate-400">
-                            ${query ? 'No matching handles found.' : 'No other users online yet. Share your WiFi invite link!'}
+            if (myRooms.length === 0) {
+                els.roomsList.innerHTML = `
+                    <div class="px-3 py-5 text-center rounded-xl bg-slate-100/70 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-800">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            ${query ? 'No private rooms match your filter.' : 'No private rooms yet. Create one or paste an invite link above.'}
                         </p>
                     </div>
                 `;
             } else {
-                els.usersList.innerHTML = otherUsers.map(u => {
-                    const isActive = state.activeRoom.type === 'dm' && state.activeRoom.id === u.uid;
-                    const online = isUserOnline(u);
-                    // Count unread DMs from this user
-                    const roomKey = getDmRoomId(state.user.uid, u.uid);
+                els.roomsList.innerHTML = myRooms.map(room => {
+                    const isActive = state.activeRoomId === room.id;
                     const unreadCount = state.allMessages.filter(m =>
-                        m.roomKey === roomKey &&
-                        m.senderId === u.uid &&
-                        (!m.readBy || !m.readBy.includes(state.user.uid))
+                        m.roomId === room.id &&
+                        !m.isSystem &&
+                        m.senderId !== state.user?.uid &&
+                        (!m.readBy || !m.readBy.includes(state.user?.uid))
                     ).length;
+                    const memberCount = Array.isArray(room.members) ? room.members.length : 1;
 
                     return `
-                        <button data-user-uid="${u.uid}"
-                            class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition ${isActive
+                        <button data-room-id="${room.id}"
+                            class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition ${isActive
                                 ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20'
                                 : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
-                            <div class="relative shrink-0">
-                                <div class="w-8 h-8 rounded-xl ${isActive ? 'bg-white/20 text-white' : (u.color || 'bg-indigo-600') + ' text-white'} font-bold text-xs flex items-center justify-center">
-                                    ${getInitials(u.displayName)}
-                                </div>
-                                <span class="w-2.5 h-2.5 rounded-full ${online ? 'bg-emerald-500' : 'bg-slate-400'} ring-2 ${isActive ? 'ring-brand-600' : 'ring-white dark:ring-slate-900'} absolute -bottom-0.5 -right-0.5"></span>
+                            <div class="w-8 h-8 rounded-lg ${isActive ? 'bg-white/20 text-white' : (room.color || 'bg-indigo-600') + ' text-white'} flex items-center justify-center shrink-0">
+                                <i data-lucide="${room.icon || 'lock'}" class="w-4 h-4"></i>
                             </div>
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center justify-between gap-1">
-                                    <span class="text-xs font-semibold truncate">${escapeHTML(u.displayName)}</span>
+                                    <span class="text-xs font-semibold truncate">${escapeHTML(room.name)}</span>
                                     ${unreadCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-bold">${unreadCount}</span>` : ''}
                                 </div>
                                 <div class="text-[11px] ${isActive ? 'text-brand-100' : 'text-slate-400'} truncate">
-                                    @${escapeHTML(u.handle)} ${u.bio ? '· ' + escapeHTML(u.bio) : ''}
+                                    ${memberCount} ${memberCount === 1 ? 'member' : 'members'} · Invite-only
                                 </div>
                             </div>
                         </button>
                     `;
                 }).join('');
 
-                els.usersList.querySelectorAll('button').forEach(btn => {
+                els.roomsList.querySelectorAll('button').forEach(btn => {
                     btn.addEventListener('click', () => {
-                        const targetUser = state.usersMap.get(btn.dataset.userUid);
-                        if (targetUser) {
-                            selectRoom('dm', targetUser.uid, targetUser);
-                            closeMobileSidebar();
-                        }
+                        selectRoom(btn.dataset.roomId);
+                        closeMobileSidebar();
                     });
                 });
+            }
+
+            // Render Members strictly for the currently selected private room
+            const activeRoom = state.activeRoomId ? state.roomsMap.get(state.activeRoomId) : null;
+            if (!activeRoom) {
+                els.roomMembersSection.classList.add('hidden');
+            } else {
+                els.roomMembersSection.classList.remove('hidden');
+                const memberUids = Array.isArray(activeRoom.members) ? activeRoom.members : [state.user?.uid];
+                const members = memberUids
+                    .map(uid => state.usersMap.get(uid))
+                    .filter(Boolean);
+
+                els.roomMembersCount.textContent = members.length;
+                els.roomMembersList.innerHTML = members.map(u => {
+                    const online = isUserOnline(u);
+                    const isMe = u.uid === state.user?.uid;
+                    return `
+                        <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl">
+                            <div class="relative shrink-0">
+                                <div class="w-7 h-7 rounded-lg ${u.color || 'bg-indigo-600'} text-white font-bold text-[11px] flex items-center justify-center">
+                                    ${getInitials(u.displayName)}
+                                </div>
+                                <span class="w-2 h-2 rounded-full ${online ? 'bg-emerald-500' : 'bg-slate-400'} ring-2 ring-white dark:ring-slate-900 absolute -bottom-0.5 -right-0.5"></span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-medium truncate">
+                                    ${escapeHTML(u.displayName)} ${isMe ? '<span class="text-[10px] text-brand-500 font-semibold">(You)</span>' : ''}
+                                </div>
+                                <div class="text-[10px] text-slate-400 truncate">@${escapeHTML(u.handle)}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
 
             lucide.createIcons();
         }
 
-        function selectRoom(type, id, targetUser = null) {
-            state.activeRoom = { type, id, targetUser };
+        function selectRoom(roomId) {
+            state.activeRoomId = roomId;
+            renderWorkspace();
+            markCurrentRoomMessagesAsRead();
+            if (roomId) els.messageInput.focus();
+        }
+
+        function renderWorkspace() {
             updateActiveHeader();
             renderSidebarLists();
             renderMessages();
             renderTypingIndicator();
-            markCurrentRoomMessagesAsRead();
-            els.messageInput.focus();
         }
 
         function updateActiveHeader() {
-            if (state.activeRoom.type === 'channel') {
-                const ch = PUBLIC_CHANNELS.find(c => c.id === state.activeRoom.id) || PUBLIC_CHANNELS[0];
-                els.activeRoomIcon.className = 'w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0';
-                els.activeRoomIcon.innerHTML = `<i data-lucide="${ch.icon}" class="w-5 h-5"></i>`;
-                els.activeRoomTitle.textContent = ch.name;
-                els.activeRoomBadge.className = 'hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400';
-                els.activeRoomBadge.innerHTML = `<i data-lucide="globe" class="w-3 h-3"></i> Global Room`;
-                els.activeRoomSubtitle.textContent = ch.desc;
-                els.messageInput.placeholder = `Message #${ch.name} over global WiFi...`;
+            const room = state.activeRoomId ? state.roomsMap.get(state.activeRoomId) : null;
+            if (!room) {
+                els.activeRoomIcon.className = 'w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-500 flex items-center justify-center shrink-0';
+                els.activeRoomIcon.innerHTML = `<i data-lucide="lock" class="w-5 h-5"></i>`;
+                els.activeRoomTitle.textContent = 'Private WiFi Messenger';
+                els.activeRoomBadge.classList.add('hidden');
+                els.activeRoomBadge.classList.remove('sm:inline-flex');
+                els.activeRoomSubtitle.textContent = 'Create a private room or join via invite link';
+                els.openInviteBtn.classList.add('hidden');
+                els.openInviteBtn.classList.remove('flex');
+                els.leaveRoomBtn.classList.add('hidden');
+                els.composerFooter.classList.add('hidden');
             } else {
-                const target = state.usersMap.get(state.activeRoom.id) || state.activeRoom.targetUser;
-                if (!target) return;
-                const online = isUserOnline(target);
-                els.activeRoomIcon.className = `w-10 h-10 rounded-xl ${target.color || 'bg-indigo-600'} text-white font-bold text-sm flex items-center justify-center shrink-0`;
-                els.activeRoomIcon.textContent = getInitials(target.displayName);
-                els.activeRoomTitle.textContent = target.displayName;
-                els.activeRoomBadge.className = `hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${online ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}`;
-                els.activeRoomBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-500' : 'bg-slate-400'}"></span> ${online ? 'Online on WiFi' : 'Offline'}`;
-                els.activeRoomSubtitle.textContent = `@${target.handle}${target.bio ? ' — ' + target.bio : ''}`;
-                els.messageInput.placeholder = `Direct message @${target.handle}...`;
+                const memberCount = Array.isArray(room.members) ? room.members.length : 1;
+                els.activeRoomIcon.className = `w-10 h-10 rounded-xl ${room.color || 'bg-brand-600'} text-white flex items-center justify-center shrink-0 shadow-xs`;
+                els.activeRoomIcon.innerHTML = `<i data-lucide="${room.icon || 'lock'}" class="w-5 h-5"></i>`;
+                els.activeRoomTitle.textContent = room.name;
+                els.activeRoomBadge.classList.remove('hidden');
+                els.activeRoomBadge.classList.add('sm:inline-flex');
+                els.activeRoomSubtitle.textContent = `Invite-only room · ${memberCount} ${memberCount === 1 ? 'member' : 'members'} connected`;
+                els.openInviteBtn.classList.remove('hidden');
+                els.openInviteBtn.classList.add('flex');
+                els.leaveRoomBtn.classList.remove('hidden');
+                els.composerFooter.classList.remove('hidden');
+                els.messageInput.placeholder = `Message ${room.name} over WiFi...`;
             }
             lucide.createIcons();
         }
 
         function renderMessages() {
             if (!state.user) return;
-            const currentKey = getCurrentRoomKey();
-            const roomMessages = state.allMessages.filter(m => m.roomKey === currentKey);
-
-            // Check if user was near bottom before re-rendering
             const container = els.messagesContainer;
+
+            // Empty Workspace State when no private room is active
+            if (!state.activeRoomId) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto py-12 px-4">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-4 shadow-inner">
+                            <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Private, Invite-Only WiFi Rooms</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
+                            There are no public rooms or public directories here. Create your own private room and share its unique invite link with anyone on WiFi worldwide.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                            <button id="empty-create-room-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Create Private Room</span>
+                            </button>
+                            <button id="empty-join-room-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition flex items-center justify-center gap-2">
+                                <i data-lucide="link" class="w-4 h-4 text-brand-500"></i>
+                                <span>Join via Invite Link</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('empty-create-room-btn')?.addEventListener('click', openCreateRoomModal);
+                document.getElementById('empty-join-room-btn')?.addEventListener('click', openJoinRoomModal);
+                lucide.createIcons();
+                return;
+            }
+
+            const roomMessages = state.allMessages.filter(m => m.roomId === state.activeRoomId);
             const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 140;
 
             if (roomMessages.length === 0) {
                 container.innerHTML = `
                     <div class="h-full flex flex-col items-center justify-center text-center max-w-sm mx-auto py-12">
                         <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center mb-3">
-                            <i data-lucide="message-circle" class="w-7 h-7"></i>
+                            <i data-lucide="lock" class="w-7 h-7"></i>
                         </div>
-                        <h3 class="font-bold text-base mb-1">Start the Global Conversation</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                            No messages here yet. Send a wave 👋 to test instant global WiFi delivery!
+                        <h3 class="font-bold text-base mb-1">Private Room Ready</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                            Only people with this room's invite link can view or send messages here.
                         </p>
+                        <button id="empty-share-link-btn" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                            <span>Copy Room Invite Link</span>
+                        </button>
                     </div>
                 `;
+                document.getElementById('empty-share-link-btn')?.addEventListener('click', () => openInviteModalForRoom(state.activeRoomId));
                 lucide.createIcons();
                 return;
             }
 
             container.innerHTML = roomMessages.map((msg, index) => {
+                // System Notification Pill (e.g., "Joined via invite link")
+                if (msg.isSystem) {
+                    return `
+                        <div class="flex justify-center my-3">
+                            <div class="px-3.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-[11px] font-medium flex items-center gap-1.5">
+                                <i data-lucide="shield" class="w-3 h-3 text-brand-500"></i>
+                                <span>${escapeHTML(msg.text)}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
                 const isMine = msg.senderId === state.user.uid;
                 const senderProfile = state.usersMap.get(msg.senderId);
-                const senderName = senderProfile?.displayName || msg.senderName || 'Global User';
+                const senderName = senderProfile?.displayName || msg.senderName || 'Member';
                 const senderHandle = senderProfile?.handle || msg.senderHandle || 'user';
                 const senderColor = senderProfile?.color || msg.senderColor || 'bg-indigo-600';
                 const prevMsg = index > 0 ? roomMessages[index - 1] : null;
-                const isGrouped = prevMsg && prevMsg.senderId === msg.senderId && (msg.createdAt - prevMsg.createdAt < 120000);
+                const isGrouped = prevMsg && !prevMsg.isSystem && prevMsg.senderId === msg.senderId && (msg.createdAt - prevMsg.createdAt < 120000);
 
                 // Read receipt status
                 const readByOthers = (msg.readBy || []).filter(uid => uid !== state.user.uid).length > 0;
@@ -974,7 +1327,6 @@
                         `;
                     }).join('');
 
-                // Quick reaction hover bar
                 const quickReactBar = `
                     <div class="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full px-1.5 py-0.5 shadow-sm">
                         ${REACTION_EMOJIS.map(emoji => `
@@ -1006,17 +1358,17 @@
                     return `
                         <div class="group flex items-start gap-2.5 ${isGrouped ? 'mt-1' : 'mt-4'}">
                             ${!isGrouped ? `
-                                <button data-dm-uid="${msg.senderId}" class="user-avatar-dm shrink-0 w-8 h-8 rounded-xl ${senderColor} text-white font-bold text-xs flex items-center justify-center shadow-xs hover:opacity-90 transition mt-0.5" title="Direct Message @${escapeHTML(senderHandle)}">
+                                <div class="shrink-0 w-8 h-8 rounded-xl ${senderColor} text-white font-bold text-xs flex items-center justify-center shadow-xs mt-0.5">
                                     ${getInitials(senderName)}
-                                </button>
+                                </div>
                             ` : `<div class="w-8 shrink-0"></div>`}
 
                             <div class="flex flex-col items-start max-w-[85%] sm:max-w-[70%]">
                                 ${!isGrouped ? `
                                     <div class="flex items-baseline gap-2 mb-1 px-1">
-                                        <button data-dm-uid="${msg.senderId}" class="user-avatar-dm text-xs font-bold text-slate-800 dark:text-slate-200 hover:underline">
+                                        <span class="text-xs font-bold text-slate-800 dark:text-slate-200">
                                             ${escapeHTML(senderName)}
-                                        </button>
+                                        </span>
                                         <span class="text-[11px] text-slate-400">@${escapeHTML(senderHandle)}</span>
                                     </div>
                                 ` : ''}
@@ -1037,19 +1389,8 @@
                 }
             }).join('');
 
-            // Attach click handlers for reactions & clicking user avatars to start DM
             container.querySelectorAll('.reaction-add-btn, .reaction-pill').forEach(btn => {
                 btn.addEventListener('click', () => toggleReaction(btn.dataset.msgId, btn.dataset.emoji));
-            });
-
-            container.querySelectorAll('.user-avatar-dm').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const uid = btn.dataset.dmUid;
-                    if (uid && uid !== state.user.uid) {
-                        const target = state.usersMap.get(uid);
-                        if (target) selectRoom('dm', uid, target);
-                    }
-                });
             });
 
             lucide.createIcons();
@@ -1060,11 +1401,13 @@
         }
 
         function renderTypingIndicator() {
-            if (!state.user) return;
-            const currentKey = getCurrentRoomKey();
+            if (!state.user || !state.activeRoomId) {
+                els.typingIndicatorBar.classList.add('opacity-0');
+                return;
+            }
             const now = Date.now();
             const activeTypers = state.typingDocs.filter(t =>
-                t.roomKey === currentKey &&
+                t.roomId === state.activeRoomId &&
                 t.uid !== state.user.uid &&
                 (now - (t.updatedAt || 0)) < 5000
             );
@@ -1081,16 +1424,15 @@
         }
 
         // ---------------------------------------------------------------------
-        // 10. Messaging, Reactions, Read Receipts & Typing Actions
+        // 11. Messaging, Reactions, Read Receipts & Typing Actions
         // ---------------------------------------------------------------------
         async function sendMessage(text) {
             const trimmed = text.trim();
-            if (!trimmed || !state.user || !state.profile) return;
+            if (!trimmed || !state.user || !state.profile || !state.activeRoomId) return;
 
-            const currentKey = getCurrentRoomKey();
+            const roomId = state.activeRoomId;
             const newMessage = {
-                roomKey: currentKey,
-                roomType: state.activeRoom.type,
+                roomId,
                 text: trimmed,
                 senderId: state.user.uid,
                 senderName: state.profile.displayName,
@@ -1104,14 +1446,12 @@
             try {
                 playNotificationSound('send');
                 await addDoc(getMessagesCol(), newMessage);
-                // Clear typing indicator immediately
-                await setDoc(getTypingDoc(`${currentKey}_${state.user.uid}`), {
-                    roomKey: currentKey,
+                await setDoc(getTypingDoc(`${roomId}_${state.user.uid}`), {
+                    roomId,
                     uid: state.user.uid,
                     displayName: state.profile.displayName,
                     updatedAt: 0
                 });
-                // Scroll to bottom
                 els.messagesContainer.scrollTop = els.messagesContainer.scrollHeight;
             } catch (err) {
                 console.error("Failed to send message:", err);
@@ -1141,10 +1481,10 @@
         }
 
         async function markCurrentRoomMessagesAsRead() {
-            if (!state.user) return;
-            const currentKey = getCurrentRoomKey();
+            if (!state.user || !state.activeRoomId) return;
             const unreadMsgs = state.allMessages.filter(m =>
-                m.roomKey === currentKey &&
+                m.roomId === state.activeRoomId &&
+                !m.isSystem &&
                 m.senderId !== state.user.uid &&
                 (!m.readBy || !m.readBy.includes(state.user.uid))
             );
@@ -1160,15 +1500,15 @@
         }
 
         async function broadcastTyping() {
-            if (!state.user || !state.profile) return;
+            if (!state.user || !state.profile || !state.activeRoomId) return;
             const now = Date.now();
             if (now - state.lastTypingSent < 2500) return;
             state.lastTypingSent = now;
 
-            const currentKey = getCurrentRoomKey();
+            const roomId = state.activeRoomId;
             try {
-                await setDoc(getTypingDoc(`${currentKey}_${state.user.uid}`), {
-                    roomKey: currentKey,
+                await setDoc(getTypingDoc(`${roomId}_${state.user.uid}`), {
+                    roomId,
                     uid: state.user.uid,
                     displayName: state.profile.displayName,
                     updatedAt: now
@@ -1179,7 +1519,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 11. Modals & Event Listeners
+        // 12. Modals & Event Listeners
         // ---------------------------------------------------------------------
         function openProfileModal(isInitial = false) {
             if (state.profile) {
@@ -1189,7 +1529,7 @@
                 state.selectedColor = state.profile.color || AVATAR_COLORS[0];
                 renderColorPicker();
             }
-            els.profileModalTitle.textContent = isInitial ? 'Welcome to AeroChat!' : 'Edit Global WiFi Profile';
+            els.profileModalTitle.textContent = isInitial ? 'Welcome to AeroChat!' : 'Edit Your WiFi Identity';
             els.closeProfileModal.classList.toggle('hidden', isInitial);
             els.profileModal.classList.remove('hidden');
             els.profileModal.classList.add('flex');
@@ -1200,8 +1540,77 @@
             els.profileModal.classList.remove('flex');
         }
 
+        function openCreateRoomModal() {
+            els.inputRoomName.value = '';
+            state.selectedRoomIcon = ROOM_ICONS[0];
+            state.selectedRoomColor = AVATAR_COLORS[0];
+            renderRoomPickers();
+            els.createRoomModal.classList.remove('hidden');
+            els.createRoomModal.classList.add('flex');
+            setTimeout(() => els.inputRoomName.focus(), 50);
+        }
+
+        function closeCreateRoomModal() {
+            els.createRoomModal.classList.add('hidden');
+            els.createRoomModal.classList.remove('flex');
+        }
+
+        function openJoinRoomModal() {
+            els.inputJoinLink.value = '';
+            els.joinRoomModal.classList.remove('hidden');
+            els.joinRoomModal.classList.add('flex');
+            setTimeout(() => els.inputJoinLink.focus(), 50);
+        }
+
+        function closeJoinRoomModal() {
+            els.joinRoomModal.classList.add('hidden');
+            els.joinRoomModal.classList.remove('flex');
+        }
+
+        function openInviteModalForRoom(roomId) {
+            const room = state.roomsMap.get(roomId);
+            if (!room) return;
+            const inviteUrl = buildRoomInviteUrl(room.id, room.name);
+            els.inviteModalRoomTitle.textContent = `Invite to "${room.name}"`;
+            els.inviteLinkInput.value = inviteUrl;
+            els.inviteCodeDisplay.textContent = room.id;
+            els.inviteModal.classList.remove('hidden');
+            els.inviteModal.classList.add('flex');
+        }
+
         els.editProfileTrigger.addEventListener('click', () => openProfileModal(false));
         els.closeProfileModal.addEventListener('click', closeProfileModal);
+
+        els.sidebarCreateRoomBtn.addEventListener('click', () => {
+            closeMobileSidebar();
+            openCreateRoomModal();
+        });
+        els.closeCreateRoomModal.addEventListener('click', closeCreateRoomModal);
+
+        els.sidebarJoinRoomBtn.addEventListener('click', () => {
+            closeMobileSidebar();
+            openJoinRoomModal();
+        });
+        els.closeJoinRoomModal.addEventListener('click', closeJoinRoomModal);
+
+        els.createRoomForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const roomName = els.inputRoomName.value.trim();
+            if (!roomName) return;
+            closeCreateRoomModal();
+            await createPrivateRoom(roomName, state.selectedRoomIcon, state.selectedRoomColor);
+        });
+
+        els.joinRoomForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const parsedId = extractRoomIdFromInput(els.inputJoinLink.value);
+            if (!parsedId) {
+                showToast("Please paste a valid room invite link or code.", "error");
+                return;
+            }
+            closeJoinRoomModal();
+            await joinPrivateRoomById(parsedId, 'Private Room', false);
+        });
 
         els.profileForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1222,6 +1631,7 @@
                 handle: rawHandle,
                 bio,
                 color: state.selectedColor,
+                joinedRooms: state.joinedRoomIds,
                 lastSeen: Date.now()
             };
 
@@ -1230,24 +1640,21 @@
                 state.profile = updatedProfile;
                 updateMyProfileUI();
                 closeProfileModal();
-                showToast("Global WiFi profile updated!", "success");
+                showToast("WiFi identity updated!", "success");
             } catch (err) {
                 console.error("Error saving profile:", err);
                 showToast("Could not save profile.", "error");
             }
         });
 
-        // Invite Modal Handlers
+        // Room Invite Modal & Leave Room Handlers
         els.openInviteBtn.addEventListener('click', () => {
-            if (!state.user || !state.profile) return;
-            const url = new URL(window.location.href);
-            url.searchParams.set('dm', state.user.uid);
-            els.inviteLinkInput.value = url.toString();
-            els.inviteHandleDisplay.textContent = `@${state.profile.handle}`;
-            els.inviteUidDisplay.textContent = `User ID: ${state.user.uid}`;
-            els.inviteModal.classList.remove('hidden');
-            els.inviteModal.classList.add('flex');
+            if (state.activeRoomId) {
+                openInviteModalForRoom(state.activeRoomId);
+            }
         });
+
+        els.leaveRoomBtn.addEventListener('click', leaveCurrentRoom);
 
         els.closeInviteModal.addEventListener('click', () => {
             els.inviteModal.classList.add('hidden');
@@ -1255,13 +1662,11 @@
         });
 
         els.copyLinkBtn.addEventListener('click', () => {
-            copyTextToClipboard(els.inviteLinkInput.value, 'WiFi invite link copied!');
+            copyTextToClipboard(els.inviteLinkInput.value, 'Room invite link copied!');
         });
 
-        els.copyHandleBtn.addEventListener('click', () => {
-            if (state.profile) {
-                copyTextToClipboard(`@${state.profile.handle}`, 'Handle copied to clipboard!');
-            }
+        els.copyCodeBtn.addEventListener('click', () => {
+            copyTextToClipboard(els.inviteCodeDisplay.textContent, 'Room code copied!');
         });
 
         // Message Composer Handlers
@@ -1282,7 +1687,6 @@
         });
 
         els.messageInput.addEventListener('input', () => {
-            // Auto-expand textarea
             els.messageInput.style.height = 'auto';
             els.messageInput.style.height = Math.min(els.messageInput.scrollHeight, 128) + 'px';
             broadcastTyping();
@@ -1309,7 +1713,7 @@
         });
 
         // Search Filter
-        els.userSearchInput.addEventListener('input', (e) => {
+        els.roomSearchInput.addEventListener('input', (e) => {
             state.searchQuery = e.target.value;
             renderSidebarLists();
         });
@@ -1350,7 +1754,7 @@
             const online = navigator.onLine;
             if (online) {
                 els.wifiStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-                els.wifiStatusText.textContent = 'WiFi Global Relay';
+                els.wifiStatusText.textContent = 'Private WiFi Relay';
                 els.wifiStatusText.className = 'text-[11px] font-medium text-emerald-600 dark:text-emerald-400';
                 els.offlineBanner.classList.add('hidden');
             } else {
