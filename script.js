@@ -5,23 +5,24 @@ function navigateBrowser() {
     
     let url = inputField.value.trim();
 
-    // Ensure the URL has a protocol
     if (!url.startsWith('http://') && !url.startsWith('https://')) {
         url = 'https://' + url;
         inputField.value = url;
     }
 
-    statusBar.innerText = "Status: Loading " + url + "...";
+    statusBar.innerText = "Status: Fetching " + url + " via proxy...";
 
-    // Standard iframe assignment (works for sites that allow embedding)
-    iframe.src = url;
+    // Route the URL through your backend proxy server endpoint
+    // (If running locally, use http://localhost:3000/proxy?url=...)
+    const proxyUrl = `/proxy?url=${encodeURIComponent(url)}`;
+    
+    iframe.src = proxyUrl;
 
-    // Optional handler to check if it loads successfully
     iframe.onload = function() {
         statusBar.innerText = "Status: Loaded successfully.";
     };
     
     iframe.onerror = function() {
-        statusBar.innerText = "Status: Error loading page (may be blocked by site security).";
+        statusBar.innerText = "Status: Failed to load target resource.";
     };
 }
